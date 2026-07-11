@@ -1,0 +1,51 @@
+// src/api/endpoints.ts
+export const ENDPOINTS = {
+  AUTH: {
+    LOGIN: '/api/v1/auth/login',
+    REGISTER: '/api/v1/auth/signup',
+    FORGOT_PASSWORD: '/api/v1/auth/forgot-password',
+    RESET_PASSWORD: '/api/v1/auth/reset-password',
+  },
+  STUDENT: {
+    ENROLLMENTS: '/api/v1/student/enrollments',
+    PROFILE: '/api/v1/student/profile',
+    CERTIFICATES: '/api/v1/student/certificates',
+    CHAT_SESSIONS: '/api/v1/student/chat/sessions',
+  },
+  PUBLIC: {
+    COURSES: '/api/v1/public/courses',
+    COURSE_CURRICULUM: (courseId: string) => `/api/v1/public/courses/${courseId}/curriculum`,
+    CATEGORIES: '/api/v1/categories',
+    SUBCATEGORIES: '/api/v1/subcategories',
+    INSTRUCTORS: '/api/v1/public/instructors',
+    CERTIFICATE_VERIFY: '/api/v1/certificates/verify',
+  },
+  LESSONS: {
+    VIDEO: (lessonId: string) => `/api/v1/lessons/${lessonId}/video`,
+    ARTICLE: (lessonId: string) => `/api/v1/lessons/${lessonId}/article`,
+  },
+  INSTRUCTOR: {
+    COURSES: '/api/v1/instructor/courses/my-courses',
+    COURSE: (id: string) => `/api/v1/instructor/courses/${id}`,
+    CREATE_COURSE: '/api/v1/instructor/courses',
+    SUBMIT_COURSE: (id: string) => `/api/v1/instructor/courses/${id}/submit`,
+    SECTIONS: (courseId: string) => `/api/v1/courses/${courseId}/sections`,
+    SECTION: (courseId: string, sectionId: string) => `/api/v1/courses/${courseId}/sections/${sectionId}`,
+    LESSONS: (courseId: string, sectionId: string) => `/api/v1/courses/${courseId}/sections/${sectionId}/lessons`,
+    LESSON: (courseId: string, sectionId: string, lessonId: string) => `/api/v1/courses/${courseId}/sections/${sectionId}/lessons/${lessonId}`,
+    REORDER_LESSONS: (courseId: string, sectionId: string) => `/api/v1/courses/${courseId}/sections/${sectionId}/lessons/reorder`,
+    LESSON_VIDEO: (lessonId: string) => `/api/v1/instructor/lessons/${lessonId}/video`,
+    LESSON_ARTICLE: (lessonId: string) => `/api/v1/instructor/lessons/${lessonId}/article`,
+    QUIZ: (courseId: string) => `/api/v1/instructor/courses/${courseId}/quiz`,
+    QUIZ_STATUS: (courseId: string) => `/api/v1/instructor/courses/${courseId}/quiz/status`,
+    QUIZ_QUESTIONS: (courseId: string) => `/api/v1/instructor/courses/${courseId}/quiz/questions`,
+    QUIZ_QUESTION: (courseId: string, questionId: string) => `/api/v1/instructor/courses/${courseId}/quiz/questions/${questionId}`,
+    DOCUMENTS: (courseId: string) => `/api/v1/instructor/courses/${courseId}/documents`,
+    DOCUMENT: (courseId: string, documentId: string) => `/api/v1/instructor/courses/${courseId}/documents/${documentId}`,
+    PROFILE: '/api/v1/instructor/profile',
+  },
+  ADMIN: {
+    USERS: '/api/v1/admin/users',
+    COURSES: '/api/v1/admin/courses',
+  },
+} as const;
